@@ -3,6 +3,7 @@ formulas: [wilcoxon-signed-rank-moments, sign-test-binomial]
 difficulty: 1
 type: choice
 source: { kind: original }
+practical: true
 statement: |
   対応のある 2 標本の差 $D_1,\dots,D_n$ に対するウィルコクソンの符号付き順位検定に関する記述として、正しいものを選べ。
 choices:

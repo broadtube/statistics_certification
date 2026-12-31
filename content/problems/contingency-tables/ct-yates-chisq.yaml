@@ -3,6 +3,7 @@ formulas: [chisq-yates, chisq-2x2]
 difficulty: 2
 type: numeric
 source: { kind: original }
+practical: true
 statement: |
   ある新しい処置の効果を調べる小規模な試験で、次の 2×2 分割表が得られた。度数が小さいので、イェーツの連続性補正を行ったカイ二乗統計量で独立性を検定する。
 

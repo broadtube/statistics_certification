@@ -3,6 +3,7 @@ formulas: [causal-d-separation]
 difficulty: 2
 type: choice
 source: { kind: original }
+practical: true
 statement: |
   次の因果グラフ（DAG）を考える。矢印は $A\to C$、$B\to C$、$C\to D$、$B\to E$ の 4 本である。
 

@@ -3,6 +3,7 @@ formulas: [causal-frontdoor-adjustment, causal-backdoor-criterion]
 difficulty: 3
 type: choice
 source: { kind: original }
+practical: true
 statement: |
   喫煙 $X$ が肺の疾患 $Y$ に与える影響を考える。$X$ は肺に沈着するタール量 $M$ を通してのみ $Y$ に影響し、$X$ と $Y$ には観測されない共通の原因 $U$（遺伝的要因など）がある。$M$ と $U$ の間には関連がないとする。因果グラフは次のとおりで、$U$（破線）は観測されていない。
 

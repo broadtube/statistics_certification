@@ -3,6 +3,7 @@ formulas: [wilcoxon-signed-rank-moments]
 difficulty: 2
 type: numeric
 source: { kind: original }
+practical: true
 statement: |
   6 人の被験者について、ある学習法を試す前と後でテストの得点を測り、差（後 − 前）を求めたところ次のようになった。
 

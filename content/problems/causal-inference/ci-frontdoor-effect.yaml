@@ -3,6 +3,7 @@ formulas: [causal-frontdoor-adjustment]
 difficulty: 3
 type: numeric
 source: { kind: original }
+practical: true
 statement: |
   2 値変数 $X$（処置）、$M$（中間変数）、$Y$（結果）について、$X\to M\to Y$ と、観測されない $U$ による $X\leftarrow U\to Y$ からなる因果グラフを仮定する（$X$ は $M$ を通してのみ $Y$ に影響し、$U$ は $M$ に影響しない）。観測データから次の確率が得られた。
 

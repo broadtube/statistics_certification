@@ -3,6 +3,7 @@ formulas: [mvt-univariate-transform]
 difficulty: 1
 type: choice
 source: { kind: original }
+practical: true
 shuffleChoices: false
 statement: |
   $X$ は率 $\lambda>0$ の指数分布に従い、密度は $f_X(x)=\lambda e^{-\lambda x}$（$x>0$）である。$z>0$ について、$2X$ の確率密度関数を表す式を選べ。

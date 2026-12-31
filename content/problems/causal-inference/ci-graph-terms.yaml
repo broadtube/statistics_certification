@@ -3,6 +3,7 @@ formulas: [causal-d-separation, causal-backdoor-criterion]
 difficulty: 1
 type: choice
 source: { kind: original }
+practical: true
 statement: |
   因果グラフ（有向非巡回グラフ, DAG）に関する用語の説明として、正しいものを選べ。
 choices:
