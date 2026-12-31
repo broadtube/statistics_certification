@@ -1,0 +1,42 @@
+topics: [causal-inference]
+formulas: [causal-frontdoor-adjustment, causal-backdoor-criterion]
+difficulty: 3
+type: choice
+source: { kind: original }
+statement: |
+  喫煙 $X$ が肺の疾患 $Y$ に与える影響を考える。$X$ は肺に沈着するタール量 $M$ を通してのみ $Y$ に影響し、$X$ と $Y$ には観測されない共通の原因 $U$（遺伝的要因など）がある。$M$ と $U$ の間には関連がないとする。因果グラフは次のとおりで、$U$（破線）は観測されていない。
+
+  ![4つの変数 U、X、M、Y の因果グラフ。観測されないUからXとYへ破線の矢印、XからMへ、MからYへの矢印がある。](figures/causal-frontdoor.svg)
+
+  $X,M,Y$ の同時分布だけから介入効果 $P(Y=y\mid do(X=x))$ を求める式として、正しいものを選べ。
+choices:
+  - id: a
+    text: '$\displaystyle\sum_m P(m\mid x)\sum_{x''}P(y\mid x'',m)\,P(x'')$'
+    correct: true
+  - id: b
+    text: '$\displaystyle\sum_m P(m\mid x)\,P(y\mid x,m)$'
+    correct: false
+  - id: c
+    text: '$\displaystyle\sum_m P(y\mid x,m)\,P(m)$'
+    correct: false
+  - id: d
+    text: '$\displaystyle\sum_u P(y\mid x,u)\,P(u)$'
+    correct: false
+  - id: e
+    text: 'どのような式でも求められない（未観測の交絡があるため識別できない）。'
+    correct: false
+explanation: |
+  $U$ が観測されないので、$X$ と $Y$ の間のバックドアパス $X\leftarrow U\to Y$ を直接遮断することはできない。そこで中間変数 $M$ を使う **フロントドア基準** を用いる。$M$ は (1) $X$ から $Y$ へのすべての有向パスを遮る、(2) $X$ から $M$ へのバックドアパスがない、(3) $M$ から $Y$ へのバックドアパス $M\leftarrow X\leftarrow U\to Y$ は $X$ で遮断できる、を満たす。
+
+  1. $X\to M$ の効果：交絡がないので $P(m\mid do(x))=P(m\mid x)$。
+  2. $M\to Y$ の効果：$X$ がバックドア基準を満たすので $P(y\mid do(m))=\sum_{x'}P(y\mid x',m)P(x')$。
+  3. 2 つをつなぐと
+  $$
+  P(y\mid do(x))=\sum_m P(m\mid x)\sum_{x'}P(y\mid x',m)\,P(x')
+  $$
+  となる（a）。
+
+  - b：これは $\sum_m P(m\mid x)P(y\mid x,m)=P(y\mid x)$ で、単なる条件付き確率。交絡の影響を含む。
+  - c：$M$ をバックドア調整の変数として使った形。$M$ は $X$ の子孫なので不適切。
+  - d：$U$ が観測できれば正しいバックドア調整だが、$U$ は観測されていない。
+  - e：フロントドア調整により識別できる。

@@ -31,3 +31,14 @@
   body: '\hat R=\sqrt{\frac{\frac{n-1}{n}W+\frac1nB}{W}}'
   pitfalls: '$1$ に近い（目安 $1.1$ 未満）ことは収束の必要条件にすぎない。'
   tags: [MCMC, 収束診断]
+- id: monte-carlo-integration
+  topic: mcmc
+  title: モンテカルロ積分（一様乱数による）
+  description: 積分を一様分布のもとでの期待値に書き直し、乱数の標本平均で近似する。
+  body: 'I=\int_a^b g(x)\,dx=(b-a)\,E[g(U)],\quad U\sim\mathrm U(a,b),\qquad \hat I=\frac{b-a}{N}\sum_{i=1}^N g(U_i)'
+  variables:
+    - { symbol: 'U_i', meaning: '区間 [a,b] 上の独立な一様乱数' }
+    - { symbol: 'N', meaning: 乱数の個数 }
+  derivation: '$U$ の密度は $1/(b-a)$ なので $E[g(U)]=\frac{1}{b-a}\int_a^b g(x)\,dx$。大数の法則により $\hat I\to I$。'
+  pitfalls: '$\mathrm{SE}(\hat I)=(b-a)\,s/\sqrt N$ で、誤差は $1/\sqrt N$ のオーダー。精度を 2 倍にするには $N$ を 4 倍にする必要がある。'
+  tags: [モンテカルロ法, 数値積分, 一様分布]

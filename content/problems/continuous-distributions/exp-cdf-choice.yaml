@@ -1,0 +1,20 @@
+topics: [continuous-distributions]
+formulas: [contdist-exponential-memoryless]
+difficulty: 1
+type: choice
+source: { kind: original }
+shuffleChoices: false
+statement: |
+  $X$ は率 $\lambda>0$ の指数分布に従い、密度は $f_X(x)=\lambda e^{-\lambda x}$（$x>0$）である。$z>0$ について、$X$ の累積分布関数 $P(X\le z)$ を表す式を選べ。
+choices:
+  - { id: a, text: '① $e^{-\lambda z}$', correct: false }
+  - { id: b, text: '② $1-e^{-\lambda z}$', correct: true }
+  - { id: c, text: '③ $\dfrac{\lambda}{2}e^{-\lambda z/2}$', correct: false }
+  - { id: d, text: '④ $2\lambda e^{-2\lambda z}$', correct: false }
+  - { id: e, text: '⑤ $\lambda^2 z e^{-\lambda z}$', correct: false }
+explanation: |
+  密度を $0$ から $z$ まで積分する。
+  $$
+  P(X\le z)=\int_0^z\lambda e^{-\lambda x}\,dx=\Big[-e^{-\lambda x}\Big]_0^z=1-e^{-\lambda z}
+  $$
+  答えは ②。① は生存関数 $P(X>z)$ で、累積分布関数と取り違えやすい。

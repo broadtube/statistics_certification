@@ -1,0 +1,35 @@
+topics: [mcmc]
+formulas: [monte-carlo-integration]
+difficulty: 2
+type: numeric
+source: { kind: original }
+statement: |
+  積分 $I=\displaystyle\int_1^3 e^{-x^2}\,dx$ をモンテカルロ法で求める。区間 $[1,3]$ 上の一様乱数 $U_1,\dots,U_N$ を $N={{n}}$ 個発生させ、$g(U_i)=e^{-U_i^2}$ を計算したところ、標本平均が $\bar g={{gbar}}$、標本標準偏差が $s={{s}}$ であった。
+
+  $I$ の推定値 $\hat I$ に対する、正規近似による 95% 信頼区間の **上限** を求めよ（小数第4位まで。標準正規分布の上側 2.5% 点は $1.96$ とする）。
+explanation: |
+  $U\sim\mathrm U(1,3)$ の密度は $1/2$ なので $E[g(U)]=I/2$、よって推定量は
+
+  $$
+  \hat I=(3-1)\,\bar g=2\times{{gbar}}={{ihat}}
+  $$
+
+  $\hat I=2\bar g$ の分散は $4\,V[g(U)]/N$ なので、標準誤差は
+
+  $$
+  \mathrm{SE}(\hat I)=\frac{2s}{\sqrt N}=\frac{2\times{{s}}}{\sqrt{ {{n}} }}={{se}}
+  $$
+
+  信頼区間の上限は $\hat I+1.96\,\mathrm{SE}={{ihat}}+1.96\times{{se}}={{answer}}$。
+
+  $\bar g$ の標準誤差 $s/\sqrt N$ をそのまま使うと、区間の幅が半分になってしまう点に注意。
+params:
+  n: { min: 400, max: 2000, step: 400 }
+  gbar: { min: 0.066, max: 0.073, step: 0.001 }
+  s: { min: 0.094, max: 0.100, step: 0.001 }
+derived:
+  ihat: 2 * gbar
+  se: 2 * s / sqrt(n)
+answer: 2 * gbar + 1.96 * 2 * s / sqrt(n)
+display: { digits: 4 }
+tolerance: { type: absolute, value: 0.0001 }

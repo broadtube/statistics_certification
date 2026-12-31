@@ -1,0 +1,44 @@
+topics: [contingency-tables]
+formulas: [chisq-yates, chisq-2x2]
+difficulty: 2
+type: numeric
+source: { kind: original }
+statement: |
+  ある新しい処置の効果を調べる小規模な試験で、次の 2×2 分割表が得られた。度数が小さいので、イェーツの連続性補正を行ったカイ二乗統計量で独立性を検定する。
+
+  | | 改善 | 改善せず | 計 |
+  | --- | ---: | ---: | ---: |
+  | 処置あり | {{a}} | {{b}} | {{r1}} |
+  | 処置なし | {{c}} | {{d}} | {{r2}} |
+  | 計 | {{c1}} | {{c2}} | {{n}} |
+
+  イェーツの補正を行ったカイ二乗統計量の値を求めよ（小数第3位まで）。
+explanation: |
+  総数 $n={{n}}$、$ad-bc={{a}}\times{{d}}-{{b}}\times{{c}}={{adbc}}$。補正では $|ad-bc|$ から $n/2={{half}}$ を引く。
+
+  $$
+  \chi^2_{\text{Yates}}=\frac{n\left(|ad-bc|-n/2\right)^2}{(a+b)(c+d)(a+c)(b+d)}
+  =\frac{ {{n}}\times({{absadbc}}-{{half}})^2}{ {{r1}}\times{{r2}}\times{{c1}}\times{{c2}} }={{answer}}
+  $$
+
+  補正なしの値は ${{raw}}$ で、補正すると小さくなる（保守的になる）。自由度 1 のカイ二乗分布の上側 5% 点 $3.841$ と比べて判定する。
+
+  イェーツの補正は、離散的な度数の分布を連続なカイ二乗分布で近似するときのずれを、各セルの $|O-E|$ から $0.5$ を引くことで補正するものである（2×2 表では各セルの $|O-E|$ はすべて $|ad-bc|/n$ に等しい）。期待度数がさらに小さい場合はフィッシャーの正確検定を使う。
+params:
+  a: { min: 6, max: 14, step: 1 }
+  b: { min: 2, max: 8, step: 1 }
+  c: { min: 2, max: 8, step: 1 }
+  d: { min: 6, max: 14, step: 1 }
+derived:
+  n: a + b + c + d
+  r1: a + b
+  r2: c + d
+  c1: a + c
+  c2: b + d
+  adbc: a * d - b * c
+  absadbc: abs(a * d - b * c)
+  half: (a + b + c + d) / 2
+  raw: (a + b + c + d) * (a * d - b * c)^2 / ((a + b) * (c + d) * (a + c) * (b + d))
+constraints: ['abs(a * d - b * c) > (a + b + c + d) / 2 + 5']
+answer: (a + b + c + d) * (abs(a * d - b * c) - (a + b + c + d) / 2)^2 / ((a + b) * (c + d) * (a + c) * (b + d))
+display: { digits: 3 }

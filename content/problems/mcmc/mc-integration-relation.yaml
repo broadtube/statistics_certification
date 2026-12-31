@@ -1,0 +1,37 @@
+topics: [mcmc]
+formulas: [monte-carlo-integration]
+difficulty: 1
+type: choice
+source: { kind: original }
+statement: |
+  積分 $I=\displaystyle\int_1^3 e^{-x^2}\,dx$ の値をモンテカルロ法で求める。区間 $[1,3]$ 上の一様分布に従う乱数 $U_1,\dots,U_N$（互いに独立）を発生させ、$g(x)=e^{-x^2}$ とおいて、$\bar g=\frac1N\sum_{i=1}^N g(U_i)$ を計算する。記述として正しいものを選べ。
+choices:
+  - id: a
+    text: '$U$ の密度は $1/2$（$1\le x\le3$）なので $E[g(U)]=I/2$ となり、$2\bar g$ が $I$ の不偏推定量である。'
+    correct: true
+  - id: b
+    text: '$E[g(U)]=I$ なので、$\bar g$ そのものが $I$ の不偏推定量である。'
+    correct: false
+  - id: c
+    text: '$E[g(U)]=2I$ なので、$\bar g/2$ が $I$ の不偏推定量である。'
+    correct: false
+  - id: d
+    text: '乱数の個数 $N$ を 4 倍にすると、推定量の標準誤差は $1/4$ になる。'
+    correct: false
+  - id: e
+    text: '一様乱数の代わりに標準正規乱数 $Z_i$ を使っても、$\frac1N\sum_i e^{-Z_i^2}$ で $I$ を推定できる。'
+    correct: false
+explanation: |
+  $U\sim\mathrm{U}(1,3)$ の密度は $f(x)=\frac{1}{3-1}=\frac12$ なので
+
+  $$
+  E[g(U)]=\int_1^3 e^{-x^2}\cdot\frac12\,dx=\frac I2,\qquad
+  \hat I=(3-1)\,\bar g=2\bar g
+  $$
+
+  とすれば $E[\hat I]=I$（a が正しい）。一般に $\int_a^b g(x)\,dx=(b-a)\,E[g(U)]$、$U\sim\mathrm U(a,b)$。
+  - b、c：区間の長さ $b-a=2$ を掛ける向きを取り違えている。
+  - d：$V[\hat I]=4V[g(U)]/N$ なので標準誤差は $1/\sqrt N$ に比例し、$N$ を 4 倍にしても $1/2$ にしかならない。
+  - e：$Z$ は $[1,3]$ の外の値もとり、密度も一様ではない。正規乱数を使うなら重み $\frac{e^{-z^2}\,\mathbf 1\{1\le z\le3\}}{\phi(z)}$ を付ける（重点サンプリング）必要がある。
+
+  参考：真の値は $I=\frac{\sqrt\pi}{2}\{\mathrm{erf}(3)-\mathrm{erf}(1)\}\approx0.1394$、$E[g(U)]\approx0.0697$。

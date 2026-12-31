@@ -43,3 +43,37 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${2 * W + 20}" heigh
 
 mkdirSync('public/figures', { recursive: true });
 writeFileSync('public/figures/regularization-coefficients.svg', svg);
+
+// ---- 因果グラフ（DAG） ----
+/** nodes: {名前: [x, y, 未観測なら true]}、edges: [始点, 終点] の配列 */
+function dag(file, width, height, nodes, edges) {
+  const R = 22;
+  const defs = '<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>';
+  const lines = edges.map(([a, b]) => {
+    const [x1, y1] = nodes[a];
+    const [x2, y2] = nodes[b];
+    const d = Math.hypot(x2 - x1, y2 - y1);
+    const ux = (x2 - x1) / d;
+    const uy = (y2 - y1) / d;
+    const dash = nodes[a][2] ? ' stroke-dasharray="6 4"' : '';
+    return `<line x1="${r1(x1 + ux * R)}" y1="${r1(y1 + uy * R)}" x2="${r1(x2 - ux * (R + 2))}" y2="${r1(y2 - uy * (R + 2))}" stroke="#222" stroke-width="2"${dash} marker-end="url(#arrow)"/>`;
+  });
+  const circles = Object.entries(nodes).map(([name, [x, y, hidden]]) => {
+    const style = hidden ? 'fill="#fff" stroke="#222" stroke-width="2" stroke-dasharray="5 3"' : 'fill="#fff" stroke="#222" stroke-width="2"';
+    return `<circle cx="${x}" cy="${y}" r="${R}" ${style}/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-style="italic">${name}</text>`;
+  });
+  const out = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="serif" fill="#222"><rect width="100%" height="100%" fill="#fff"/>${defs}${lines.join('')}${circles.join('')}</svg>\n`;
+  writeFileSync(`public/figures/${file}`, out);
+}
+
+dag('causal-dsep.svg', 420, 240,
+  { A: [60, 50], B: [300, 50], C: [180, 130], D: [180, 210], E: [380, 140] },
+  [['A', 'C'], ['B', 'C'], ['C', 'D'], ['B', 'E']]);
+
+dag('causal-backdoor.svg', 460, 300,
+  { A: [80, 50], B: [380, 50], C: [230, 130], X: [80, 230], M: [230, 260], Y: [380, 230] },
+  [['A', 'X'], ['A', 'C'], ['B', 'C'], ['B', 'Y'], ['C', 'X'], ['C', 'Y'], ['X', 'M'], ['M', 'Y']]);
+
+dag('causal-frontdoor.svg', 420, 220,
+  { U: [210, 50, true], X: [60, 170], M: [210, 170], Y: [360, 170] },
+  [['U', 'X'], ['U', 'Y'], ['X', 'M'], ['M', 'Y']]);

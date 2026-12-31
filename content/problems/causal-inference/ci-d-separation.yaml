@@ -1,0 +1,39 @@
+topics: [causal-inference]
+formulas: [causal-d-separation]
+difficulty: 2
+type: choice
+source: { kind: original }
+statement: |
+  次の因果グラフ（DAG）を考える。矢印は $A\to C$、$B\to C$、$C\to D$、$B\to E$ の 4 本である。
+
+  ![5つの変数 A、B、C、D、E の因果グラフ。AからCへ、BからCへ、CからDへ、BからEへの矢印がある。](figures/causal-dsep.svg)
+
+  このグラフにおける有向分離（d 分離）に基づいて、成り立つ条件付き独立性として正しいものを選べ。ここで $P\perp Q\mid R$ は「$R$ を与えたもとで $P$ と $Q$ が条件付き独立」を表す。
+choices:
+  - id: a
+    text: '$A\perp B\mid D$'
+    correct: false
+  - id: b
+    text: '$A\perp E\mid C$'
+    correct: false
+  - id: c
+    text: '$D\perp E\mid B$'
+    correct: true
+  - id: d
+    text: '$D\perp E$'
+    correct: false
+  - id: e
+    text: '$C\perp E\mid D$'
+    correct: false
+explanation: |
+  パスは次の 3 つの規則で遮断されるかどうかを判定する。
+  - 連鎖 $P\to Q\to R$ と分岐 $P\leftarrow Q\to R$：中央の $Q$ を条件付けると遮断。
+  - 合流 $P\to Q\leftarrow R$：$Q$ もその子孫も条件付けなければ遮断。どちらかを条件付けると開く。
+
+  2 変数を結ぶ **すべての** パスが遮断されていれば有向分離であり、条件付き独立になる。
+
+  - a：$A\to C\leftarrow B$ の合流点 $C$ の子孫 $D$ を条件付けるのでパスが開く。独立ではない（条件付けなければ $A\perp B$ は成り立つ）。
+  - b：$A\to C\leftarrow B\to E$ で、合流点 $C$ を条件付けるのでパスが開き、$B$ は条件付けていない。独立ではない。
+  - c：$D$ と $E$ を結ぶパスは $D\leftarrow C\leftarrow B\to E$ と、$D\leftarrow C\leftarrow A$ を経由するもの（$A$ から $E$ へは $C$ に戻るしかない）だけ。前者は分岐点 $B$ を条件付けるので遮断される。よって $D\perp E\mid B$ が成り立つ（**正しい**）。
+  - d：$D\leftarrow C\leftarrow B\to E$ は合流点を含まないので、何も条件付けなければ開いている。
+  - e：$C\leftarrow B\to E$ が開いている（$D$ を条件付けても遮断されない）。

@@ -1,0 +1,23 @@
+topics: [multivariate-transform, continuous-distributions]
+formulas: [mvt-convolution, contdist-gamma-sum]
+difficulty: 2
+type: choice
+source: { kind: original }
+shuffleChoices: false
+statement: |
+  $X,Y$ は互いに独立で、ともに率 $\lambda>0$ の指数分布に従う（密度 $\lambda e^{-\lambda x}$、$x>0$）。$z>0$ について、$X+Y$ の確率密度関数を表す式を選べ。
+choices:
+  - { id: a, text: '① $e^{-\lambda z}$', correct: false }
+  - { id: b, text: '② $1-e^{-\lambda z}$', correct: false }
+  - { id: c, text: '③ $\dfrac{\lambda}{2}e^{-\lambda z/2}$', correct: false }
+  - { id: d, text: '④ $2\lambda e^{-2\lambda z}$', correct: false }
+  - { id: e, text: '⑤ $\lambda^2 z e^{-\lambda z}$', correct: true }
+explanation: |
+  たたみ込みを使う。$X=x$ とすると $Y=z-x$ で、両方が正になる $0<x<z$ の範囲で積分する。
+  $$
+  f_{X+Y}(z)=\int_0^z \lambda e^{-\lambda x}\,\lambda e^{-\lambda(z-x)}\,dx
+  =\int_0^z \lambda^2e^{-\lambda z}\,dx
+  =\lambda^2 z e^{-\lambda z}
+  $$
+  答えは ⑤。指数の中の $x$ が打ち消し合うので、被積分関数は $x$ によらない定数になり、積分すると区間の長さ $z$ が掛かる。これは形状 2・率 $\lambda$ のガンマ分布の密度である。
+  ③（$2X$ の密度）と混同しないこと。$X+Y$ と $2X$ は平均はどちらも $2/\lambda$ だが、分散は $2/\lambda^2$ と $4/\lambda^2$ で異なる。

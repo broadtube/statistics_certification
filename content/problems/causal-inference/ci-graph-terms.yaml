@@ -1,0 +1,29 @@
+topics: [causal-inference]
+formulas: [causal-d-separation, causal-backdoor-criterion]
+difficulty: 1
+type: choice
+source: { kind: original }
+statement: |
+  因果グラフ（有向非巡回グラフ, DAG）に関する用語の説明として、正しいものを選べ。
+choices:
+  - id: a
+    text: '$X\to C\leftarrow Y$ の $C$ を合流点という。$C$（またはその子孫）で条件付けると、それまで独立だった $X$ と $Y$ の間に関連が生じうる。'
+    correct: true
+  - id: b
+    text: 処置 $X$ から結果 $Y$ へのバックドアパスとは、$X$ から出る矢印で始まるパスのことである。
+    correct: false
+  - id: c
+    text: 処置と結果の間にある中間変数（$X\to M\to Y$ の $M$）で調整すると、$X$ が $Y$ に与える総合効果を偏りなく推定できる。
+    correct: false
+  - id: d
+    text: 2 つの変数が、ある変数集合で有向分離されていても、その集合を与えたもとで条件付き独立になるとは限らない。
+    correct: false
+  - id: e
+    text: 操作変数とは、処置を経由せずに結果へ直接影響する変数のことである。
+    correct: false
+explanation: |
+  a が正しい。合流点 $C$ はパスを遮断しているが、$C$ やその子孫で条件付けるとパスが開く（合流点バイアス、選択バイアス）。
+  - b：バックドアパスは $X$ に **入る** 矢印（$X\leftarrow\cdots$）で始まるパス。交絡による見かけの関連を運ぶ。
+  - c：中間変数で調整すると $M$ を経由する効果が取り除かれ、総合効果は推定できない（直接効果に近いものになり、さらに $M$ と $Y$ の交絡があれば偏る）。
+  - d：DAG とその上の分布が因果マルコフ条件を満たすなら、有向分離 $\Rightarrow$ 条件付き独立が成り立つ。
+  - e：操作変数は、処置に影響し、処置を経由しない経路では結果に影響せず、結果との間に交絡をもたない変数。

@@ -34,3 +34,25 @@
   derivation: '$E\left[\frac{ZY}{e(X)}\right]=E\left[\frac{E[Z\mid X]E[Y(1)\mid X]}{e(X)}\right]=E[Y(1)]$（条件付き独立性を使う）。'
   pitfalls: '$e(X)$ が 0 や 1 に近いと重みが極端になり分散が大きくなる。'
   tags: [傾向スコア, 逆確率重み付け, 平均処置効果]
+- id: causal-d-separation
+  topic: causal-inference
+  title: 有向分離（d 分離）
+  description: 因果グラフ上のパスが遮断されているかを 3 つの基本構造で判定する。すべてのパスが遮断されれば条件付き独立。
+  body: '\begin{array}{ll}\text{連鎖 } P\to Q\to R,\ \text{分岐 } P\leftarrow Q\to R & Q \text{ を条件付けると遮断}\\ \text{合流 } P\to Q\leftarrow R & Q \text{ も子孫も条件付けなければ遮断}\end{array}'
+  pitfalls: 合流点やその子孫で条件付けると、かえってパスが開く（合流点バイアス）。
+  tags: [因果グラフ, 有向分離, 条件付き独立, 合流点]
+- id: causal-backdoor-criterion
+  topic: causal-inference
+  title: バックドア基準とバックドア調整
+  description: '変数集合 $S$ が $X$ の子孫を含まず、$X$ に入る矢印で始まるすべてのパスを遮断するとき、$S$ で調整すれば因果効果が求まる。'
+  body: 'P(y\mid do(x))=\sum_s P(y\mid x,s)\,P(s)'
+  pitfalls: 中間変数（$X$ の子孫）や、パスを開いてしまう合流点だけを調整集合に入れない。基準を満たす集合は一つとは限らない。
+  tags: [因果グラフ, バックドア基準, 交絡調整, バックドア調整]
+- id: causal-frontdoor-adjustment
+  topic: causal-inference
+  title: フロントドア基準とフロントドア調整
+  description: '$X$ と $Y$ に未観測の交絡があっても、$X\to M\to Y$ の中間変数 $M$ が条件を満たせば因果効果が求まる。'
+  body: 'P(y\mid do(x))=\sum_m P(m\mid x)\sum_{x''}P(y\mid x'',m)\,P(x'')'
+  conditions: '(1) $M$ が $X$ から $Y$ へのすべての有向パスを遮る、(2) $X$ から $M$ へのバックドアパスがない、(3) $M$ から $Y$ へのバックドアパスはすべて $X$ で遮断される。'
+  derivation: '$P(m\mid do(x))=P(m\mid x)$ と、$X$ でバックドア調整した $P(y\mid do(m))=\sum_{x''}P(y\mid x'',m)P(x'')$ をつなぐ。'
+  tags: [因果グラフ, フロントドア基準, 未観測交絡]

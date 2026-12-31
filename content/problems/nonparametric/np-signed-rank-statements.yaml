@@ -1,0 +1,29 @@
+topics: [nonparametric]
+formulas: [wilcoxon-signed-rank-moments, sign-test-binomial]
+difficulty: 1
+type: choice
+source: { kind: original }
+statement: |
+  対応のある 2 標本の差 $D_1,\dots,D_n$ に対するウィルコクソンの符号付き順位検定に関する記述として、正しいものを選べ。
+choices:
+  - id: a
+    text: 差の分布が $0$ に関して対称であることを仮定し、差の絶対値の順位に符号を付けて検定する。符号検定より差の大きさの情報を多く使う。
+    correct: true
+  - id: b
+    text: 差が正規分布に従うことを仮定しないと使えない。
+    correct: false
+  - id: c
+    text: 帰無仮説のもとで $T^+$ の期待値は $n(n+1)/2$ である。
+    correct: false
+  - id: d
+    text: 差が $0$ の組は、順位 $1$ を与えて正の差として扱う。
+    correct: false
+  - id: e
+    text: 2 つの独立な群の位置の違いを調べる方法で、対応のあるデータには使えない。
+    correct: false
+explanation: |
+  a が正しい。符号検定は差の符号だけを使うが、符号付き順位検定は絶対値の順位も使うので、対称性の仮定のもとで一般に検出力が高い。
+  - b：正規性は不要（ノンパラメトリック検定）。正規分布を仮定するのは対応のある $t$ 検定。
+  - c：$H_0$ のもとで $E[T^+]=n(n+1)/4$、$V[T^+]=n(n+1)(2n+1)/24$。$n(n+1)/2$ は順位の総和 $T^++T^-$。
+  - d：差が $0$ の組は通常除外し、$n$ を減らして検定する。
+  - e：独立な 2 群の比較はウィルコクソンの順位和検定（マン・ホイットニーの $U$ 検定）。
