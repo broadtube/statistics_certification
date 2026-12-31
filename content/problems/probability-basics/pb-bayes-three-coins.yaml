@@ -1,0 +1,37 @@
+topics: [probability-basics]
+formulas: [prob-bayes-rule-events, prob-total-probability, prob-conditional-definition]
+difficulty: 2
+type: numeric
+source: { kind: original }
+practical: true
+statement: |
+  3 枚の硬貨 $C_1,C_2,C_3$ がある。1 回投げて表が出る確率は、$C_1$ が $0.5$、$C_2$ が {{p}}、$C_3$ が $1$（両面とも表）である。3 枚から無作為に 1 枚を選び、その硬貨を {{k}} 回投げたところ、{{k}} 回とも表が出た。選んだ硬貨が $C_3$ である確率を求めよ（小数第4位まで）。各回の結果は、硬貨を与えたもとで独立とする。
+explanation: |
+  {{k}} 回とも表が出る事象を $H$ とする。硬貨を与えたもとで各回は独立なので、乗法定理より
+
+  $$
+  P(H\mid C_1)=0.5^{ {{k}} },\quad P(H\mid C_2)={{p}}^{ {{k}} },\quad P(H\mid C_3)=1
+  $$
+
+  $C_1,C_2,C_3$ は全体を分割し、事前確率はどれも $1/3$ なので、全確率の公式より
+
+  $$
+  P(H)=\frac13\left(0.5^{ {{k}} }+{{p}}^{ {{k}} }+1\right)={{ph}}
+  $$
+
+  ベイズの定理より
+
+  $$
+  P(C_3\mid H)=\frac{\frac13\times1}{P(H)}=\frac{1}{0.5^{ {{k}} }+{{p}}^{ {{k}} }+1}={{answer}}
+  $$
+
+  事前確率が等しいときは、事後確率は尤度 $P(H\mid C_i)$ に比例する。表が続くほど、表しか出ない $C_3$ の事後確率は $1$ に近づく。
+params:
+  p: { min: 0.6, max: 0.9, step: 0.1 }
+  k: { min: 2, max: 4, step: 1 }
+derived:
+  ph: (0.5^k + p^k + 1) / 3
+answer: 1 / (0.5^k + p^k + 1)
+display: { digits: 4 }
+tolerance: { type: absolute, value: 0.0001 }
+variants: 12

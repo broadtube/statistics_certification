@@ -1,0 +1,32 @@
+topics: [probability-basics]
+formulas: [prob-independence-events, prob-inclusion-exclusion, prob-conditional-definition]
+difficulty: 2
+type: choice
+source: { kind: original }
+practical: true
+statement: |
+  事象 $A,B$ について、$P(A)=0.5$、$P(B)=0.4$、$P(A\cup B)=0.7$ である。次の記述のうち正しいものを選べ。
+choices:
+  - id: a
+    text: '$A$ と $B$ は互いに独立であり、$A^c$ と $B^c$ も互いに独立である。'
+    correct: true
+  - id: b
+    text: '$A$ と $B$ は互いに排反である。'
+    correct: false
+  - id: c
+    text: '$P(A^c\cap B^c)=0.1$ である。'
+    correct: false
+  - id: d
+    text: '$P(A\mid B)=0.4$ である。'
+    correct: false
+  - id: e
+    text: '$P(A\cap B^c)=0.2$ である。'
+    correct: false
+explanation: |
+  加法定理より $P(A\cap B)=0.5+0.4-0.7=0.2$。
+
+  - a：$P(A)P(B)=0.5\times0.4=0.2=P(A\cap B)$ なので独立。独立なら余事象どうしも独立で、実際 $P(A^c\cap B^c)=1-P(A\cup B)=0.3=0.5\times0.6=P(A^c)P(B^c)$（**正しい**）。
+  - b：$P(A\cap B)=0.2\ne0$ なので排反ではない。確率が正の 2 事象は、独立なら排反にはなりえない。
+  - c：ド・モルガンの法則より $P(A^c\cap B^c)=1-P(A\cup B)=0.3$。
+  - d：乗法定理（条件付き確率の定義）より $P(A\mid B)=P(A\cap B)/P(B)=0.2/0.4=0.5$。独立なので $P(A)$ に等しい。
+  - e：$P(A\cap B^c)=P(A)-P(A\cap B)=0.5-0.2=0.3$。

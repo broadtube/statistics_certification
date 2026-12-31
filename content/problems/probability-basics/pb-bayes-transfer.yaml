@@ -1,0 +1,39 @@
+topics: [probability-basics]
+formulas: [prob-bayes-rule-events, prob-total-probability, prob-conditional-definition]
+difficulty: 2
+type: numeric
+source: { kind: original }
+practical: true
+statement: |
+  袋 I には赤玉 {{a}} 個と白玉 {{b}} 個、袋 II には赤玉 {{c}} 個と白玉 {{d}} 個が入っている。袋 I から無作為に 1 個取り出し、色を見ずに袋 II に移す。よくかき混ぜてから袋 II から 1 個取り出したところ、赤玉であった。このとき、袋 I から移した玉が赤玉であった確率を求めよ（小数第4位まで）。
+explanation: |
+  移した玉が赤である事象を $M$、袋 II から赤玉を取り出す事象を $R$ とする。ベイズの定理より
+
+  $$
+  P(M\mid R)=\frac{P(M)\,P(R\mid M)}{P(M)\,P(R\mid M)+P(M^c)\,P(R\mid M^c)}
+  $$
+
+  分子は乗法定理による $P(M\cap R)$、分母は全確率の公式による $P(R)$ である。
+
+  - $P(M)P(R\mid M)=\frac{ {{a}} }{ {{ab}} }\times\frac{ {{c1}} }{ {{cd1}} }$
+  - $P(M^c)P(R\mid M^c)=\frac{ {{b}} }{ {{ab}} }\times\frac{ {{c}} }{ {{cd1}} }$
+
+  共通の分母 $({{ab}}\times{{cd1}})$ を約分すると
+
+  $$
+  P(M\mid R)=\frac{ {{a}}\times{{c1}} }{ {{a}}\times{{c1}}+{{b}}\times{{c}} }={{answer}}
+  $$
+
+  事前確率 $P(M)=\frac{ {{a}} }{ {{ab}} }$ より大きくなる。赤玉が出たことが「赤玉を移した」ことの証拠になるからである。
+params:
+  a: { min: 2, max: 6, step: 1 }
+  b: { min: 2, max: 6, step: 1 }
+  c: { min: 1, max: 5, step: 1 }
+  d: { min: 1, max: 5, step: 1 }
+derived:
+  ab: a + b
+  c1: c + 1
+  cd1: c + d + 1
+answer: a * (c + 1) / (a * (c + 1) + b * c)
+display: { digits: 4 }
+tolerance: { type: absolute, value: 0.0001 }

@@ -1,0 +1,34 @@
+topics: [probability-basics]
+formulas: [prob-inclusion-exclusion]
+difficulty: 2
+type: numeric
+source: { kind: original }
+practical: true
+statement: |
+  事象 $A,B$ について、$P(A^c)={{x}}$、$P(B^c)={{y}}$、$P(A^c\cup B^c)={{z}}$ である。$P(A\cup B)$ を求めよ（小数第2位まで）。
+explanation: |
+  ド・モルガンの法則 $(A\cap B)^c=A^c\cup B^c$ より
+
+  $$
+  P(A\cap B)=1-P(A^c\cup B^c)=1-{{z}}={{pab}}
+  $$
+
+  また $P(A)=1-{{x}}={{pa}}$、$P(B)=1-{{y}}={{pb}}$。加法定理より
+
+  $$
+  P(A\cup B)=P(A)+P(B)-P(A\cap B)={{pa}}+{{pb}}-{{pab}}={{answer}}
+  $$
+
+  別解：もう一つのド・モルガンの法則 $(A\cup B)^c=A^c\cap B^c$ を使い、$P(A^c\cap B^c)=P(A^c)+P(B^c)-P(A^c\cup B^c)={{x}}+{{y}}-{{z}}$ から $P(A\cup B)=1-({{x}}+{{y}}-{{z}})$ としてもよい。
+params:
+  x: { min: 0.2, max: 0.6, step: 0.05 }
+  y: { min: 0.2, max: 0.6, step: 0.05 }
+  z: { min: 0.3, max: 0.9, step: 0.05 }
+derived:
+  pab: 1 - z
+  pa: 1 - x
+  pb: 1 - y
+constraints: ['z - x >= 0.05', 'z - y >= 0.05', 'x + y - z >= 0.05']
+answer: 1 - x - y + z
+display: { digits: 2 }
+tolerance: { type: absolute, value: 0.001 }

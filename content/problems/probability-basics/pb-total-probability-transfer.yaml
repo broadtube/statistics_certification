@@ -1,0 +1,35 @@
+topics: [probability-basics]
+formulas: [prob-total-probability, prob-conditional-definition]
+difficulty: 2
+type: numeric
+source: { kind: original }
+practical: true
+statement: |
+  袋 I には赤玉 {{a}} 個と白玉 {{b}} 個、袋 II には赤玉 {{c}} 個と白玉 {{d}} 個が入っている。袋 I から無作為に 1 個取り出して袋 II に移し、よくかき混ぜてから袋 II から 1 個取り出す。袋 II から取り出した玉が赤玉である確率を求めよ（小数第4位まで）。
+explanation: |
+  袋 I から移した玉が赤である事象を $M$、袋 II から赤玉を取り出す事象を $R$ とする。$M$ と $M^c$ は全体を分割するので、全確率の公式より
+
+  $$
+  P(R)=P(M)\,P(R\mid M)+P(M^c)\,P(R\mid M^c)
+  $$
+
+  - $P(M)=\frac{ {{a}} }{ {{ab}} }$。赤を移すと袋 II は赤 {{c1}} 個・計 {{cd1}} 個なので $P(R\mid M)=\frac{ {{c1}} }{ {{cd1}} }$。
+  - $P(M^c)=\frac{ {{b}} }{ {{ab}} }$。白を移すと袋 II は赤 {{c}} 個・計 {{cd1}} 個なので $P(R\mid M^c)=\frac{ {{c}} }{ {{cd1}} }$。
+
+  $$
+  P(R)=\frac{ {{a}} }{ {{ab}} }\times\frac{ {{c1}} }{ {{cd1}} }+\frac{ {{b}} }{ {{ab}} }\times\frac{ {{c}} }{ {{cd1}} }={{answer}}
+  $$
+
+  各項 $P(M)P(R\mid M)=P(M\cap R)$ は乗法定理による。
+params:
+  a: { min: 2, max: 6, step: 1 }
+  b: { min: 2, max: 6, step: 1 }
+  c: { min: 1, max: 5, step: 1 }
+  d: { min: 1, max: 5, step: 1 }
+derived:
+  ab: a + b
+  c1: c + 1
+  cd1: c + d + 1
+answer: (a * (c + 1) + b * c) / ((a + b) * (c + d + 1))
+display: { digits: 4 }
+tolerance: { type: absolute, value: 0.0001 }

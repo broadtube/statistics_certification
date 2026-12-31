@@ -1,0 +1,33 @@
+topics: [probability-basics]
+formulas: [prob-conditional-definition]
+difficulty: 1
+type: numeric
+source: { kind: original }
+practical: true
+statement: |
+  袋の中に赤玉が {{r}} 個、白玉が {{w}} 個入っている。玉を元に戻さずに 1 個ずつ 3 回取り出すとき、1 回目が赤、2 回目が白、3 回目が赤となる確率を求めよ（小数第4位まで）。
+explanation: |
+  $i$ 回目に赤玉・白玉を取り出す事象を $R_i$、$W_i$ とする。乗法定理を繰り返し使うと
+
+  $$
+  P(R_1\cap W_2\cap R_3)=P(R_1)\,P(W_2\mid R_1)\,P(R_3\mid R_1\cap W_2)
+  $$
+
+  1 回目は全 {{n}} 個から赤を、2 回目は残り {{n1}} 個（白 {{w}} 個）から白を、3 回目は残り {{n2}} 個（赤 {{r1}} 個）から赤を取り出すので
+
+  $$
+  P=\frac{ {{r}} }{ {{n}} }\times\frac{ {{w}} }{ {{n1}} }\times\frac{ {{r1}} }{ {{n2}} }={{answer}}
+  $$
+
+  取り出す順序を入れ替えても（たとえば赤・赤・白でも）分子と分母に同じ数が並ぶので確率は等しい。非復元抽出では各回は独立でないが、順序について対称（交換可能）である。
+params:
+  r: { min: 3, max: 8, step: 1 }
+  w: { min: 3, max: 8, step: 1 }
+derived:
+  n: r + w
+  n1: r + w - 1
+  n2: r + w - 2
+  r1: r - 1
+answer: r / (r + w) * w / (r + w - 1) * (r - 1) / (r + w - 2)
+display: { digits: 4 }
+tolerance: { type: absolute, value: 0.0001 }

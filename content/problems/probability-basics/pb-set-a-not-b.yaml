@@ -1,0 +1,32 @@
+topics: [probability-basics]
+formulas: [prob-inclusion-exclusion]
+difficulty: 1
+type: numeric
+source: { kind: original }
+practical: true
+statement: |
+  事象 $A,B$ について、$P(A)={{a}}$、$P(B)={{b}}$、$P(A\cup B)={{u}}$ である。$P(A\cap B^c)$（$A$ は起こるが $B$ は起こらない確率）を求めよ（小数第2位まで）。
+explanation: |
+  加法定理 $P(A\cup B)=P(A)+P(B)-P(A\cap B)$ より
+
+  $$
+  P(A\cap B)={{a}}+{{b}}-{{u}}={{ab}}
+  $$
+
+  $A$ は互いに排反な $A\cap B$ と $A\cap B^c$ に分かれるので
+
+  $$
+  P(A\cap B^c)=P(A)-P(A\cap B)={{a}}-{{ab}}={{answer}}
+  $$
+
+  まとめると $P(A\cap B^c)=P(A\cup B)-P(B)$ とも書ける（$A\cup B$ から $B$ を除いた部分）。
+params:
+  a: { min: 0.3, max: 0.6, step: 0.05 }
+  b: { min: 0.2, max: 0.5, step: 0.05 }
+  u: { min: 0.4, max: 0.9, step: 0.05 }
+derived:
+  ab: a + b - u
+constraints: ['u - a >= 0.05', 'u - b >= 0.15', 'a + b - u >= 0.05']
+answer: u - b
+display: { digits: 2 }
+tolerance: { type: absolute, value: 0.001 }

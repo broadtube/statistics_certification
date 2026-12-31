@@ -1,0 +1,27 @@
+topics: [probability-basics]
+formulas: [prob-independence-events, prob-inclusion-exclusion]
+difficulty: 2
+type: numeric
+source: { kind: original }
+practical: true
+statement: |
+  ある装置は部品 A と部品 B を含み、1 年以内に部品 A が故障する確率は {{a}}、部品 B が故障する確率は {{b}} で、2 つの故障は独立に起こる。1 年以内に部品 A が故障する事象を $A$、部品 B が故障する事象を $B$ とする。1 年以内に **ちょうど一方の部品だけ** が故障する確率を求めよ（小数第4位まで）。
+explanation: |
+  「ちょうど一方だけ」は互いに排反な $A\cap B^c$ と $A^c\cap B$ の和である。$A,B$ が独立なら $A$ と $B^c$、$A^c$ と $B$ も独立なので
+
+  $$
+  P(A\cap B^c)+P(A^c\cap B)={{a}}\times(1-{{b}})+(1-{{a}})\times{{b}}={{answer}}
+  $$
+
+  別解：$P(A\cap B)={{a}}\times{{b}}={{pab}}$、$P(A\cup B)={{a}}+{{b}}-{{pab}}={{pu}}$ より、「少なくとも一方」から「両方」を除いて $P(A\cup B)-P(A\cap B)={{answer}}$。
+
+  なお「少なくとも一方が故障する確率」は $P(A\cup B)=1-P(A^c\cap B^c)=1-(1-{{a}})(1-{{b}})$ と余事象から求めるのが簡単である。
+params:
+  a: { min: 0.05, max: 0.3, step: 0.01 }
+  b: { min: 0.05, max: 0.3, step: 0.01 }
+derived:
+  pab: a * b
+  pu: a + b - a * b
+answer: a + b - 2 * a * b
+display: { digits: 4 }
+tolerance: { type: absolute, value: 0.0001 }
